@@ -25,10 +25,22 @@ All three read the implementation and its tests, consult history only while it a
 7. **You resolve consequential findings,** or disclose them explicitly as unresolved.
 8. **You preserve the understanding** for the next change (§6). Adoption into an authoritative model stays the human's.
 
+**When the Developer finishes: which request goes where.** The handoff is one of three requests, and they are not interchangeable:
+
+| The situation | The request | Carried by |
+|---|---|---|
+| the application has no Continuum model | "recover the architecture": investigate the completed implementation and author its first evidence-backed model | Recover (§2), through the `recover-architecture` skill |
+| a model exists | "what changed since the last model?": a read-only comparison of the model with the implementation; asking updates nothing | the `understand-architecture` skill (`SKILL.md` §10) |
+| a model exists | "update the model": apply and verify what the evidence warrants | Reconcile (§3), through the `reconcile-architecture` skill (`SKILL.md` §6) |
+
+Recovery coordinates the investigators and synthesizes their findings: the coordinator, the flat read-only workers, their report contract and the understanding gate are described once, in `recover-architecture` `references/flat-parallel-investigation.md`, and the two requests on an existing model reuse it at a smaller scope. This file does not restate it. What this file owns is what the investigation is for (§2), the evidence kinds and how the model is constructed and validated (§4), the review (§5) and the checkpoint (§6).
+
 ## 2. Recover: understand, then consult, then author
 
 **Pass 1: the final implementation, on its own.**
 - Read the vision or other accepted intent, any acceptance scenarios, and at the target commit the source, tests, configuration, dependencies and any architecture documentation (a document is a claim to check, §4). Run the tests and scenarios.
+- The vision and the scenarios name the consequential questions. Each one is answered from evidence that fits the claim: the code that performs a behaviour, the effective configuration, the workflow or infrastructure definition that deploys it, a test you ran. A test that exists is not a test observed passing (§4). Where the vision and the implementation diverge, that is a gap to record, not a difference to smooth over.
+- For anything larger than one reading, this pass is the flat parallel investigation of `recover-architecture`: you coordinate, the workers read, and you examine their reports as claims.
 - Apply the `recover-architecture` semantic-reconstruction checks and its adversarial pass.
 - Read asynchronous seams, error paths and malformed-input paths with care. Where a promise depends on timing, malformed or hostile input, restart, or scale, write a small probe instead of trusting a reading.
 - Write down the components and who owns which state; the seams and their contracts, including what happens to in-flight work on cancel, replace and kill; invariants and failure modes; the defects you established, with their evidence; the questions you could not settle.
@@ -90,6 +102,8 @@ When the model will be relied on, have it reviewed by one fresh reviewer, on a d
 Write the outcome where the next Architect starts: the handoff or intent record; decisions with their alternatives; open questions with an owner; defects and their evidence; known limits and coverage gaps.
 
 **One home per fact.** The model holds structure, rules, requirements and each claim's evidence status; the decision record holds decisions, accepted rulings and their alternatives; the evidence map holds citations and the checkpoint; the handoff holds what the next change must preserve and the open questions, as pointers to those; a change's learning record holds what was examined and why it changed. Other records refer to a fact by its name instead of restating it, and are edited in place rather than rewritten. Routine facts a tool can produce (compile verdicts, evidence counts, inventories, trace skeletons) are generated, not typed. Rulings are recorded precisely, with their source, when they are made.
+
+**Record the inspected revision where the next agent will look.** A first recovery's baseline is the revision `continuum recover init` writes to `continuum/recovery/recovery.json` (the manifest version token and any export repeat it). It is what a later "what changed since this model?" starts from.
 
 **The checkpoint** is the `evidence.json` anchor, set by `continuum evidence refresh` in a clean LF checkout of the examined revision. Refresh records the anchor only once the map holds at least one citation. At a new product's kickoff nothing is implemented yet, so the honest initial state is a **recorded base**: name the kickoff commit as the base in the handoff or run record, and anchor when the model first carries implementation citations, normally at the recovery target. A kickoff element may be cited to the scenario that states it, as evidence of intent; never add a citation only so that an anchor can be recorded. The next change reconciles from the anchor (§3).
 
