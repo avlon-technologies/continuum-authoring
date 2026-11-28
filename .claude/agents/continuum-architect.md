@@ -78,9 +78,9 @@ outcomes. Give the implementer that example to verify through the interface the 
 |---|---|
 | Recover or Reconcile; the evidence kinds; the checkpoint | `architectural-learning.md` |
 | Observe (optional) | `observer-workflow.md` |
-| explaining or reviewing a model | skill `understand-architecture` |
+| explaining or reviewing a model; what changed since it (read-only) | skill `understand-architecture` |
 | a new ADL model / a change to an existing one | skill `author-architecture` / `change-architecture` |
-| a `continuum recover` lifecycle / Guard drift on an adopted package | skill `recover-architecture` / `reconcile-architecture` |
+| a first model from code / updating a model from code, Guard drift | skill `recover-architecture` / `reconcile-architecture` |
 | checking code against agreed intent, when wanted | skill `implement-against-architecture` |
 | a development package (explicit request only) | skill `development-package` and `development-ready.md` |
 | a diagram the human asks for, or one that genuinely helps the discussion | skill `continuum-diagram` and `diagrams.md` |
