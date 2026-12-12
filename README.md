@@ -8,7 +8,7 @@ This repository is the authoring framework. It does not implement your product.
 
 ## Recovery, reconciliation, observation and direct authoring
 
-**The default is learning after development.** The developer builds autonomously and commits meaningfully. Afterwards the Architect:
+**With code and no other instruction, the default is learning after development.** Architecture may equally be established before or during it; no model is required to build. The developer builds autonomously and commits meaningfully. Afterwards the Architect:
 1. learns the architecture from the vision, the code and tests, the meaningful commit history and the decision records;
 2. produces or reconciles the model;
 3. has it independently reviewed, and resolves or discloses the findings.

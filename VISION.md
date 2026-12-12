@@ -14,6 +14,16 @@ The earlier development-ready workflow could take more than 90 minutes where dir
 ## Why one agent
 Earlier versions had a coordinator and six specialists (ADL, BDL, bindings, scenarios, diagrams, research), each with its own definition, brief and return contract. Integrated authoring by the coordinator was already the rule, and specialists had become optional advisers; the real-agent trial used none. The specialist files mostly repeated the shared protocol, and their per-artifact knowledge now lives in its references (`artifacts.md` §6), so the capabilities remain without the orchestration. The one thing a separate agent adds, a reviewer that has not seen the author's reasoning, is a built-in `general-purpose` subagent briefed by the protocol, not an installed agent.
 
+## Guiding principles of the partner
+Continuum is not a design-first methodology, an exhaustive specification technique or a mandatory governance process. Its purpose is to preserve meaningful architectural understanding and intent as software evolves: help developers express what matters, constrain only what must remain true, and give builders maximum freedom over everything else. The partner's instructions state seven principles, and the references apply them:
+1. **Intent over implementation:** the outcome that must hold before any mechanism that delivers it; a technology or structural choice made on purpose remains legitimate intent.
+2. **Minimum necessary constraints:** the smallest set that preserves the intent, judged by significance, not count.
+3. **Builder autonomy:** what is not explicitly constrained is the builder's to decide.
+4. **Progressive architectural elaboration:** before, during or after implementation; no complete model, requirements or resolved decisions first.
+5. **Intent apart from observation:** established intent, observed architecture, implementation choices, inferred intent and verification evidence are kept apart, and a distinction that is only descriptive is never reported as formally represented or enforced.
+6. **Proportionality:** modelling, questions and process in proportion to the significance of the system and the decision.
+7. **Natural collaboration:** a partner, not a process administrator; no questionnaire, approval checkpoint, modelling sequence or governance unless a workflow the developer chose requires it.
+
 ## Principles
 1. Human and AI collaborate as peers; ask about consequential trade-offs, not every minor choice.
 2. Native Continuum semantics and tools are the authority on model legality; agent confidence is not proof.

@@ -4,7 +4,7 @@ description: Continuum authoring references. Load when authoring or updating BDL
 ---
 # Continuum authoring
 
-Reference material for the `continuum-architect` partner, or anyone authoring Continuum artifacts. Load the one file the work needs, when it needs it. Learning architecture after development is the default; observation is optional; design conversations are intent-first. Live Continuum sources (specifications, guides, the servers' tool descriptions and results) outrank every file here; where one contradicts a live source, follow the source and report the contradiction.
+Reference material for the `continuum-architect` partner, or anyone authoring Continuum artifacts. Load the one file the work needs, when it needs it. Architecture may be established before, during or after implementation, and no model is required to build. With code and no other instruction, learning the architecture after development is the default; observation is optional; design conversations are intent-first. Live Continuum sources (specifications, guides, the servers' tool descriptions and results) outrank every file here; where one contradicts a live source, follow the source and report the contradiction.
 
 | Reference | Load it when |
 |---|---|

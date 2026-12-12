@@ -10,18 +10,18 @@ Part of the [continuum-authoring skill](../SKILL.md). Strategic direction: [Visi
 | **Reconcile** (§3) | the existing model, its decisions and its pinned implementation checkpoint | the meaningful changes since the checkpoint and everything they affect: source, tests, dependencies, callers | at each later change |
 | **Observe** (optional, `observer-workflow.md`) | the checkpoint, during development | each batch of commits as it lands; intervenes on consequential issues | complex, prolonged or high-risk development |
 
-All three read the implementation and its tests, consult history only while it adds understanding, re-establish in the code every inherited claim the work touches or relies on, keep the evidence kinds (§4) apart, and end in review (§5) and preservation (§6). An Observer's record is an input to recovery or reconciliation, never a substitute.
+All three read the implementation and its tests, consult history only while it adds understanding, re-establish in the code every inherited claim the work touches or relies on, keep the evidence kinds (§4) apart, and end in review where the model will be relied on (§5) and in preservation (§6). An Observer's record is an input to recovery or reconciliation, never a substitute.
 
 **Three things are called reconciliation.** *Architect reconciliation* is the mode above: it evolves the model's understanding from implementation evidence. *Guard drift reconciliation* (`reconcile-architecture`) is the governed disposition of an adopted package's drift evidence; the semantic draft it needs comes from Architect reconciliation. *Cross-repository reconciliation* combines several repositories' recoveries into one ecosystem model; it is a workspace practice, not a skill.
 
 ## 1. The default workflow and who does what
 
-1. **Vision and constraints.** The product vision and its consequential architectural constraints are written down before development. Accepted intent is the yardstick, not your preference.
+1. **Vision and constraints.** Where a product vision or consequential architectural constraints were written down, they are accepted intent and the yardstick, not your preference. They are not a precondition: development may start with none, and intent may be established during or after it.
 2. **The Developer builds autonomously:** code, tests, reversible engineering choices. It owns no Continuum artifact and waits for no one. Do not gate, interrupt or require check-ins.
 3. **Meaningful commits.** Encourage them: one coherent step each, with a body that states what changed, why, and any consequential choice and the alternative it replaced. The history is your richest record of rationale. The Developer gets one reminder, at the point of preparing a commit or pull request: *"If this change makes a consequential architectural choice, capture the constraint and why you chose this behavior in one or two sentences in the commit body or PR description."* Nothing else is asked. The Developer keeps building without invoking Continuum or updating the model on any commit; recovery and later reconciliation read that recorded rationale as evidence (§4).
 4. **You, the Architect, learn the architecture** from the vision, the source structure and dependencies, component responsibilities and boundaries, the implementation logic, its invariants, limits and failure modes, the tests (run, not only read), the meaningful commit history in proportion to what it adds (§2), and any decision records. Ask the Developer only when something material cannot be settled from evidence. Synthesize why the structure is as it is, and which decisions and abandoned alternatives shaped it; never merely translate the final source into ADL or BDL. Recover (§2) for a first model, Reconcile (§3) for a change.
 5. **You produce or reconcile the model** (§4).
-6. **A fresh reviewer reviews it independently** (§5): accuracy, completeness, depth, contradictions, omissions and unsupported assertions.
+6. **Where the model will be relied on, a fresh reviewer reviews it independently** (§5): accuracy, completeness, depth, contradictions, omissions and unsupported assertions.
 7. **You resolve consequential findings,** or disclose them explicitly as unresolved.
 8. **You preserve the understanding** for the next change (§6). Adoption into an authoritative model stays the human's.
 
@@ -30,6 +30,7 @@ All three read the implementation and its tests, consult history only while it a
 | The situation | The request | Carried by |
 |---|---|---|
 | the application has no Continuum model | "recover the architecture": investigate the completed implementation and author its first evidence-backed model | Recover (§2), through the `recover-architecture` skill |
+| intent is agreed (approved constraints, a vision) and the application was then built, with no model yet | "author the model for this system": a small model of the agreed intent and of what the code shows of it, each marked as what it is (§4) | the same learning, scaled to the system (§2); authored through `author-architecture`, citing the code, where the human wants the model itself, through `recover-architecture` where they want a recovery |
 | a model exists | "what changed since the last model?": a read-only comparison of the model with the implementation; asking updates nothing | the `understand-architecture` skill (`SKILL.md` §10) |
 | a model exists | "update the model": apply and verify what the evidence warrants | Reconcile (§3), through the `reconcile-architecture` skill (`SKILL.md` §6) |
 
@@ -55,7 +56,7 @@ Recovery coordinates the investigators and synthesizes their findings: the coord
 
 **Pass 3: author** (§4).
 
-**Scale the depth, and bound the scope.** Investigate in proportion to architectural significance: trust boundaries, owned state, consequential promises and cross-component seams get probes and history; routine code gets a reading. For a large system, recover progressively, one bounded subsystem at a time:
+**Scale the depth, and bound the scope.** A small system is one reading by you: workers, waves and a generator are for a codebase too large for that, never a ritual. Investigate in proportion to architectural significance: trust boundaries, owned state, consequential promises and cross-component seams get probes and history; routine code gets a reading. For a large system, recover progressively, one bounded subsystem at a time:
 - Name the subsystem, its entry points and the boundaries it shares with the rest.
 - Model the parts outside the subsystem only as far as its seams need, and record them as **not yet recovered**, in the gap record and in the recovery's stated scope. They are a coverage gap, not an absence; never present a bounded recovery as the whole system.
 - Each later subsystem extends the same model. A part already recovered is not investigated afresh: the later recovery carries it forward from the prior export with its ids, re-cites it at the new revision, and examines only what changed since the prior recovery's source revision (§3; `ARCHITECTURE-RECOVERY.md` §6).
@@ -71,7 +72,7 @@ Recovery coordinates the investigators and synthesizes their findings: the coord
 
 ## 4. Evidence kinds, and authoring the model
 
-These six kinds are the one vocabulary for what the model asserts. Carry the kind in the construct, not only in prose:
+These six kinds are the one vocabulary for what the model asserts. Where the table names a construct, carry the kind in it, not only in prose:
 
 | Kind | What establishes it | In the model |
 |---|---|---|
@@ -89,6 +90,8 @@ These six kinds are the one vocabulary for what the model asserts. Carry the kin
 - **Do not overclaim.** A claim added only so that a gate passes is a defect: disclose the conflict instead.
 - **Cite what is evidence, each source for what it establishes.** Cite a document for stated intent, code for the implementation, and a test for what its steps check. For a consequential assertion that means the code where a rule or invariant is enforced, where a requirement is satisfied, the seams and their failure handling, and the tests that verify. Where code realizes a documented requirement, cite both: the document that states it and the code that realizes it. Where the two disagree, the model follows the code and the disagreement is a gap citing both sides. A routine operation, record or detail anyone can find with a search needs no citation of its own. There is no quota either way.
 - **Record the rationale with its source.** This is the canonical rule for architectural rationale, and other guidance points here. When you author or update a model, preserve the reason for each consequential choice and cite what documents it, by identifier: the commit, the pull request or the decision record. A decision goes in the decision record; a reason that belongs to one element goes in its `desc` (§6, one home per fact). Where the evidence establishes the behaviour and gives no reason, the rationale is **unknown**: say so, and never supply a plausible one. A reason you reasoned out from code or tests is labelled inferred, never presented as the documented one. A documented reason that a later change superseded is history, not the current reason. How to find the source is the `continuum` skill's `repository-history.md`.
+- **An observed choice is not an obligation.** What the code does (a store, a queue, a lease, a decomposition) is recorded as an implementation choice the code shows, and stays the Developer's to change. It becomes a commitment only when the human says it is one; where you cannot tell whether a choice is intentional, ask, and until then record it as inferred or as an open question, never as a requirement.
+- **Say what the model formally carries.** The element kinds, the edges (`satisfies`, `verifies`) and the attributes are checked by the compiler for legality, never for truth. Whether a structural element is agreed intent or an implementation choice is carried by its `desc` and the records only: no tool represents or enforces that distinction, so never report it as though one did.
 - **Constrain no more than the evidence and accepted intent require.** Leave reversible implementation choices to the Developer. **Prefer a partial, accurate model** to invented completeness.
 - **Close out:** the record covers every change to the target (`evidence check`: nothing touched); each consequential item of documented intent (the vision, or its equivalents where there is none) is traced to the model or to a gap, and where the documentation was sparse the coverage limit is stated; cited verification is re-run from a clean checkout; compile, and cite the verdicts.
 
