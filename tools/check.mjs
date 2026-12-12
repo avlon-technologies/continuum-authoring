@@ -118,9 +118,33 @@ for (const [needle, name] of [
   ['What the implementation does is not accepted intent', 'observer-workflow.md'],
   ['Do not gate reversible work', 'observer-workflow.md'],
   ['## 8. Development-ready mode', 'development-ready.md'],
+  // Authoring-experience remediation (2026-12-12): the rules whose absence the evaluation demonstrated.
+  ['A request to establish an architecture from a vision or an idea is such a conversation', 'intent-first.md'],
+  ['A recommendation is not agreed intent', 'intent-first.md'],
+  ['writing it there does not make it binding', 'intent-first.md'],
+  ['Say so when it is reached, without waiting to be asked', 'intent-first.md'],
+  ["Granting is the owner's `govern` act, never yours", 'failures.md'],
+  ["Never record it with the person's own credential", 'failures.md'],
+  ['No recovery session, export or investigation waves', 'architectural-learning.md'],
 ]) {
   const where = refPath(name);
   if (!text[where]?.includes(needle)) fail(where, `missing rule: "${needle}"`);
+}
+
+// 2b-agent. The same rules where the partner meets them before it loads anything: an ordinary request routes to
+//           the conversation, a recommendation is not intent, a small system whose model holds the intent needs no
+//           recovery session, sufficiency is said aloud, and a refusal routes to the playbook. Whitespace-normalized,
+//           so rewrapping is not a change.
+{
+  const flatAgent = (text[AGENT] ?? '').replace(/\s+/g, ' ');
+  for (const needle of [
+    'from a vision or an idea:** the conversation guidance below',
+    'A recommendation becomes intent only when the human agrees',
+    'never a `requirement`',
+    'with no recovery session',
+    'Say so unprompted',
+    'fails or refuses | `failures.md`',
+  ]) if (!flatAgent.includes(needle)) fail(AGENT, `missing rule: "${needle}"`);
 }
 
 // 2c. README permission example: parses, allows nothing broad, denies every human-only act.
