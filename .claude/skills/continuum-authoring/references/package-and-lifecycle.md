@@ -9,7 +9,7 @@ The package root is the target repository's `continuum/`, in the layout of `cont
 ```
 continuum/
   development-package.json            development-ready mode only: kebab-case name, environment, controls, semantic.change
-  GOAL.md                             the intent record when no adopted package exists (`intent-first.md` §5); ends with the authority line
+  GOAL.md                             the intent record when no adopted package exists (`intent-first.md` §5); ends with the authority line once a model carries the intent
   HANDOFF.md                          session outcome (`intent-first.md` §5); in development-ready mode, the `development-ready.md` §8 handoff
   model/
     <system>.adl, <system>.adl-manifest.json (exactly one)
