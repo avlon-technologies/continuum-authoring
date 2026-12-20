@@ -136,6 +136,16 @@ for (const [needle, name] of [
   ['Never accept, reject, revoke or supersede a decision for the owner', 'architectural-learning.md'],
   ['Completion does not wait on the owner', 'architectural-learning.md'],
   ['appears in none of the model, the decision record and the owner-facing list of candidates', 'architectural-learning.md'],
+  // Principle discovery (continuum-architecture prompt 145, 2026-12-19): the same rule, extended.
+  ['Discover the architectural principles, under the same rule', 'architectural-learning.md'],
+  ['There is no quota', 'architectural-learning.md'],
+  ['A coding habit, a framework default or a style is an implementation choice', 'architectural-learning.md'],
+  ['*explicitly established*', 'architectural-learning.md'],
+  ['Report conflicts and exceptions; do not resolve them', 'architectural-learning.md'],
+  ['An inferred or recommended principle is a candidate for the owner', 'architectural-learning.md'],
+  ['never activate, approve, retire or supersede a principle', 'architectural-learning.md'],
+  ['has been violated by the change, or needs reconsidering', 'architectural-learning.md'],
+  ['no inferred or recommended principle is presented as established', 'architectural-learning.md'],
 ]) {
   const where = refPath(name);
   if (!text[where]?.includes(needle)) fail(where, `missing rule: "${needle}"`);
