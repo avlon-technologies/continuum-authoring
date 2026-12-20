@@ -126,6 +126,16 @@ for (const [needle, name] of [
   ["Granting is the owner's `govern` act, never yours", 'failures.md'],
   ["Never record it with the person's own credential", 'failures.md'],
   ['No recovery session, export or investigation waves', 'architectural-learning.md'],
+  // Decision preservation (continuum-architecture prompt 144, 2026-12-19): the AxiomJS recovery cited a report's
+  // decision table for behaviour and carried neither the decisions nor their reasons to the owner.
+  ['This is the one rule for decisions in Recover and Reconcile', 'architectural-learning.md'],
+  ['a decision the change makes, one it modifies, and a recorded one it may have superseded', 'architectural-learning.md'],
+  ['its standing and authority', 'architectural-learning.md'],
+  ['Never invent a decision, a reason, or the authority behind one', 'architectural-learning.md'],
+  ['list it as a **decision candidate** in the output you already produce', 'architectural-learning.md'],
+  ['Never accept, reject, revoke or supersede a decision for the owner', 'architectural-learning.md'],
+  ['Completion does not wait on the owner', 'architectural-learning.md'],
+  ['appears in none of the model, the decision record and the owner-facing list of candidates', 'architectural-learning.md'],
 ]) {
   const where = refPath(name);
   if (!text[where]?.includes(needle)) fail(where, `missing rule: "${needle}"`);
